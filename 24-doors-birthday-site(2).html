@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Salmoosh</title>
+<style>
+:root{--pink:#f7c9df;--deep:#b84f83;--pale:#fff4f9;--ink:#75445d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#fff6fa,#ffe5f0);color:var(--ink);min-height:100vh}
+main{max-width:850px;margin:auto;padding:28px 16px 48px;text-align:center}
+.hero{padding:24px 12px 18px}
+h1{direction:ltr;color:var(--deep);font-size:clamp(28px,7vw,48px);margin:8px 0}
+.from{direction:ltr;font-size:20px;color:#a64c78;margin:10px 0 22px}
+.intro{font-size:17px;line-height:1.9;margin:0 auto 24px;max-width:600px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.door{border:1px solid #f0b9d2;background:rgba(255,255,255,.82);border-radius:18px;padding:16px 5px;min-height:92px;color:var(--deep);font-size:18px;font-weight:bold;box-shadow:0 5px 14px #d98fb322;cursor:pointer}
+.door span{display:block;font-size:25px;margin-bottom:5px}
+.door.opened{background:#f9d9e9}
+.note{margin:24px 0 0;color:#a65a7d;font-size:14px}
+.overlay{display:none;position:fixed;inset:0;background:#48263ab8;align-items:center;justify-content:center;padding:18px}
+.modal{background:#fff8fb;border-radius:22px;max-width:440px;width:100%;padding:26px 22px;box-shadow:0 15px 50px #32132255}
+.modal h2{color:var(--deep);margin-top:0}
+.modal p{font-size:18px;line-height:1.9}
+.close{border:0;background:var(--deep);color:white;border-radius:12px;padding:11px 24px;font-size:16px;cursor:pointer}
+.counter{margin-top:20px;font-size:14px;color:#a65a7d}
+@media(max-width:440px){.grid{gap:8px}.door{min-height:80px;font-size:16px}.door span{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div style="font-size:30px">🦋 ✨ 💗 ✨ 🦋</div>
+    <h1>Happy Birthday Salmoosh 🎀</h1>
+    <div class="from">From Hadil ♡</div>
+    <p class="intro">كل عام وأنتِ بخير يا سلموش! جهزت لكِ 24 بابًا، وكل باب يخفي لكِ رسالة أو مفاجأة صغيرة. افتحيها واحدًا واحدًا واستمتعي بيومكِ 💕</p>
+  </section>
+  <section class="grid" id="doors" aria-label="أبواب المفاجآت"></section>
+  <div class="counter" id="counter">فتحتِ 0 من 24 بابًا 💗</div>
+  <p class="note">صُنعت بكل حب من Hadil إلى Salmoosh 🦋</p>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h2 id="modalTitle">باب المفاجأة</h2>
+    <p id="modalText"></p>
+    <button class="close" id="close">إغلاق 💗</button>
+  </div>
+</div>
+<script>
+const surprises = [
+"يا سلموش، أتمنى أن تكون سنتك الجديدة مليئة بالأيام الحلوة والضحكات.",
+"تذكّري دائمًا أنكِ تستحقين الفرح والأشياء الجميلة.",
+"تحدّي اليوم: ابتسمي الآن، وخذي لقطة ذكرى لهذا اليوم!",
+"رسالة صغيرة: وجودك يضيف لونًا جميلًا إلى حياة من يعرفونك.",
+"أتمنى أن تتحقق أمنية قريبة من قلبك هذا العام.",
+"اختاري أغنيتك المفضلة واجعليها أغنية يوم ميلادك!",
+"أنتِ قادرة على صنع ذكريات جميلة في أبسط الأيام.",
+"كوبون افتراضي: يوم كامل من الدلال والراحة 🎀",
+"اكتبي أمنية للسنة الجديدة واحتفظي بها لتعودي إليها لاحقًا.",
+"أتمنى أن تجدي حولك دائمًا أشخاصًا يقدّرون قلبك.",
+"مفاجأة: اليوم هو يومك، لا تنسي أن تستمتعي بكل لحظة!",
+"أرسلي لي إيموجي يصف شعورك الآن 😄",
+"أتمنى لكِ ضحكات كثيرة وأخبارًا تفرح قلبك.",
+"تذكير: لا تقارني رحلتك برحلة أحد، لكل واحدة وقتها الجميل.",
+"اختاري لونًا يمثل سنتك الجديدة، وليكن لون التفاؤل!",
+"هذه الهدية تذكير بأن هناك من يتمنى لكِ الخير من بعيد.",
+"أتمنى أن تحملي معكِ من هذه السنة أجمل الذكريات.",
+"مهمّة صغيرة: دلّلي نفسك اليوم بشيء تحبينه.",
+"يا سلموش، لا تتوقفي عن الحلم بالأشياء التي تسعدك.",
+"أتمنى أن تكون أيامك القادمة ألطف مما تتوقعين.",
+"افتحي ألبوم صورك واختاري ذكرى تجعلك تبتسمين.",
+"أنتِ تستحقين بداية جميلة وصفحات مليئة بالأمل.",
+"اقتربنا من النهاية، لكن الأمنيات الحلوة لا تنتهي!",
+"آخر باب: كل عام وأنتِ بخير يا سلموش. مع محبتي، Hadil ♡"
+];
+const grid=document.getElementById('doors');
+const opened=new Set();
+surprises.forEach((message,i)=>{
+ const button=document.createElement('button');
+ button.className='door';
+ button.innerHTML=`<span>🎁</span>الباب ${i+1}`;
+ button.addEventListener('click',()=>{
+  document.getElementById('modalTitle').textContent=`مفاجأة الباب ${i+1} 💗`;
+  document.getElementById('modalText').textContent=message;
+  document.getElementById('overlay').style.display='flex';
+  button.classList.add('opened');opened.add(i);
+  document.getElementById('counter').textContent=`فتحتِ ${opened.size} من 24 بابًا 💗`;
+ });
+ grid.appendChild(button);
+});
+document.getElementById('close').addEventListener('click',()=>document.getElementById('overlay').style.display='none');
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')e.currentTarget.style.display='none'});
+</script>
+</body>
+</html>
